@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Librería Matemática · Catálogo</title>
+    <!-- Fuente moderna y limpia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f6f9fc;
+            color: #1a2634;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* ---------- HEADER ---------- */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(0, 20, 40, 0.08);
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            background: linear-gradient(145deg, #0b2b44, #1d4a6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .logo span {
+            font-weight: 400;
+            font-size: 0.95rem;
+            color: #3d5e7a;
+            display: block;
+            margin-top: 0.1rem;
+            -webkit-text-fill-color: #3d5e7a;
+        }
+
+        .header-tag {
+            background: #eef4fa;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1a3c57;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* ---------- TARJETAS (GRID) ---------- */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 2.5rem;
+        }
+
+        .book-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.8rem 1.5rem 1.8rem;
+            box-shadow: 0 10px 25px -8px rgba(0, 20, 40, 0.10);
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(200, 215, 230, 0.3);
+            backdrop-filter: blur(2px);
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px -12px rgba(0, 30, 60, 0.18);
+        }
+
+        .book-icon {
+            font-size: 3rem;
+            line-height: 1;
+            margin-bottom: 0.2rem;
+        }
+
+        .book-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0.3rem 0 0.2rem;
+            color: #0b2b44;
+        }
+
+        .book-author {
+            font-size: 0.85rem;
+            color: #4b6a86;
+            margin-bottom: 0.7rem;
+            font-weight: 400;
+        }
+
+        .book-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a4a6b;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .book-price small {
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: #56748f;
+            margin-left: 0.2rem;
+        }
+
+        .qty-section {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin: 0.6rem 0 0.2rem;
+        }
+
+        .qty-section label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1f405b;
+        }
+
+        .qty-input {
+            width: 70px;
+            padding: 0.45rem 0.2rem 0.45rem 0.7rem;
+            border: 1.5px solid #d4e0ec;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+            background: #fafdff;
+            transition: border 0.15s;
+            color: #0b2b44;
+        }
+        .qty-input:focus {
+            outline: none;
+            border-color: #1d6f9e;
+            box-shadow: 0 0 0 3px rgba(29, 111, 158, 0.15);
+        }
+        .qty-input::-webkit-inner-spin-button {
+            opacity: 0.6;
+        }
+
+        .subtotal-item {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1d4a6b;
+            background: #eaf1f9;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            margin-top: 0.4rem;
+            display: inline-block;
+            align-self: flex-start;
+        }
+        .subtotal-item span {
+            font-weight: 700;
+            color: #0b2b44;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            padding-top: 0.7rem;
+            border-top: 1px solid #e5edf5;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* ---------- TOTAL Y WHATSAPP ---------- */
+        .total-section {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2rem 2rem 2rem 2.5rem;
+            box-shadow: 0 8px 24px -10px rgba(0, 20, 40, 0.12);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin: 1.2rem 0 2.5rem;
+            border: 1px solid rgba(180, 205, 225, 0.25);
+        }
+
+        .total-label {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #1f405b;
+        }
+        .total-amount {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0a2c44;
+            letter-spacing: -0.02em;
+        }
+        .total-amount small {
+            font-weight: 400;
+            font-size: 1rem;
+            color: #3f6380;
+            margin-left: 0.3rem;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            border: none;
+            padding: 0.9rem 2.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            box-shadow: 0 6px 16px -4px rgba(37, 211, 102, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            line-height: 1.2;
+        }
+        .btn-whatsapp:hover {
+            background: #1ebe5b;
+            transform: scale(1.02);
+        }
+        .btn-whatsapp:active {
+            transform: scale(0.97);
+        }
+        .btn-whatsapp svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 640px) {
+            body { padding: 1.2rem 0.8rem; }
+            .logo h1 { font-size: 1.6rem; }
+            .total-section {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 1.8rem 1.5rem;
+                text-align: center;
+            }
+            .total-amount { font-size: 1.9rem; }
+            .btn-whatsapp {
+                justify-content: center;
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+            .books-grid {
+                gap: 1.2rem;
+            }
+            .book-card {
+                padding: 1.5rem 1.2rem;
+            }
+            .qty-section {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .qty-input { width: 60px; }
+            .book-title { font-size: 1.1rem; }
+        }
+
+        /* pequeños detalles */
+        .text-muted {
+            color: #4f708b;
+            font-weight: 400;
+        }
+        .flex-grow { flex: 1; }
+        .mt-1 { margin-top: 0.5rem; }
+
+        /* para el subtotal dentro de la card */
+        .subtotal-badge {
+            background: #e2edf7;
+            border-radius: 30px;
+            padding: 0.2rem 1.2rem;
+            font-weight: 500;
+            color: #14415e;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6d8aa5;
+            margin-top: 2rem;
+            border-top: 1px solid #dce7f0;
+            padding-top: 1.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ENCABEZADO -->
+    <header>
+        <div class="logo">
+            <h1>📐 Librería Matemática</h1>
+            <span>Libros para mentes curiosas</span>
+        </div>
+        <div class="header-tag">
+            <span>📚</span> Catálogo en línea
+        </div>
+    </header>
+
+    <!-- GRID DE LIBROS -->
+    <div class="books-grid" id="booksContainer">
+        <!-- cada tarjeta se genera dinámicamente con JS -->
+    </div>
+
+    <!-- SECCIÓN TOTAL + WHATSAPP -->
+    <div class="total-section">
+        <div>
+            <div class="total-label">Total a pagar</div>
+            <div class="total-amount" id="totalDisplay">$0.00 <small>MXN</small></div>
+        </div>
+        <button class="btn-whatsapp" id="whatsappBtn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Enviar pedido por WhatsApp
+        </button>
+    </div>
+
+    <div class="footer-note">
+        📖 Precios en MXN · Los subtotales se actualizan en tiempo real
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- DATOS DE LOS LIBROS ----------
+        const books = [
+            { id: 1, title: "Álgebra y Geometría", author: "G. Strang & A. Cox", price: 420, icon: "📘" },
+            { id: 2, title: "Cálculo Integral", author: "J. Stewart", price: 580, icon: "📗" },
+            { id: 3, title: "Física General", author: "R. Feynman", price: 650, icon: "📕" }
+        ];
+
+        // ---------- REFERENCIAS DOM ----------
+        const container = document.getElementById('booksContainer');
+        const totalDisplay = document.getElementById('totalDisplay');
+        const whatsappBtn = document.getElementById('whatsappBtn');
+
+        // ---------- ESTADO: cantidades por ID ----------
+        const quantities = {};
+        books.forEach(b => { quantities[b.id] = 0; });
+
+        // ---------- FUNCIÓN PARA RENDERIZAR TARJETAS ----------
+        function renderCards() {
+            container.innerHTML = '';
+            books.forEach(book => {
+                const card = document.createElement('div');
+                card.className = 'book-card';
+                card.dataset.id = book.id;
+
+                // Icono + título + autor
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'book-icon';
+                iconDiv.textContent = book.icon;
+
+                const titleDiv = document.createElement('div');
+                titleDiv.className = 'book-title';
+                titleDiv.textContent = book.title;
+
+                const authorDiv = document.createElement('div');
+                authorDiv.className = 'book-author';
+                authorDiv.textContent = book.author;
+
+                const priceDiv = document.createElement('div');
+                priceDiv.className = 'book-price';
+                priceDiv.innerHTML = `$${book.price} <small>MXN</small>`;
+
+                // Sección cantidad
+                const qtySection = document.createElement('div');
+                qtySection.className = 'qty-section';
+
+                const label = document.createElement('label');
+                label.htmlFor = `qty-${book.id}`;
+                label.textContent = 'Cantidad:';
+
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.id = `qty-${book.id}`;
+                input.className = 'qty-input';
+                input.min = 0;
+                input.max = 99;
+                input.value = quantities[book.id] || 0;
+                input.setAttribute('aria-label', `Cantidad para ${book.title}`);
+
+                // Subtotal (badge)
+                const subtotalSpan = document.createElement('div');
+                subtotalSpan.className = 'subtotal-item';
+                subtotalSpan.innerHTML = `Subtotal: <span id="subtotal-${book.id}">$0.00</span>`;
+
+                // Evento cambio en input
+                input.addEventListener('input', function(e) {
+                    let val = parseInt(this.value, 10);
+                    if (isNaN(val) || val < 0) val = 0;
+                    if (val > 99) val = 99;
+                    this.value = val;
+                    quantities[book.id] = val;
+                    updateSubtotal(book.id);
+                    updateTotal();
+                });
+
+                // Armar la card
+                qtySection.appendChild(label);
+                qtySection.appendChild(input);
+
+                card.appendChild(iconDiv);
+                card.appendChild(titleDiv);
+                card.appendChild(authorDiv);
+                card.appendChild(priceDiv);
+                card.appendChild(qtySection);
+                card.appendChild(subtotalSpan);
+
+                container.appendChild(card);
+            });
+        }
+
+        // ---------- ACTUALIZAR SUBTOTAL DE UN LIBRO ----------
+        function updateSubtotal(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (!book) return;
+            const qty = quantities[bookId] || 0;
+            const subtotal = qty * book.price;
+            const span = document.getElementById(`subtotal-${bookId}`);
+            if (span) {
+                span.textContent = `$${subtotal.toFixed(2)}`;
+            }
+        }
+
+        // ---------- ACTUALIZAR TOTAL GLOBAL ----------
+        function updateTotal() {
+            let total = 0;
+            books.forEach(book => {
+                const qty = quantities[book.id] || 0;
+                total += qty * book.price;
+            });
+            totalDisplay.innerHTML = `$${total.toFixed(2)} <small>MXN</small>`;
+        }
+
+        // ---------- GENERAR MENSAJE PARA WHATSAPP ----------
+        function buildWhatsAppMessage() {
+            const lines = [];
+            let hasItems = false;
+            books.forEach(book => {
+                const qty = quantities[book.id] || 0;
+                if (qty > 0) {
+                    hasItems = true;
+                    const subtotal = (qty * book.price).toFixed(2);
+                    lines.push(`📖 ${book.title}  x${qty}  →  $${subtotal} MXN`);
+                }
+            });
+            if (!hasItems) {
+                return '📚 No has seleccionado ningún libro. Agrega cantidades para realizar tu pedido.';
+            }
+            const total = books.reduce((acc, b) => acc + (quantities[b.id] || 0) * b.price, 0);
+            lines.push(`\n💰 TOTAL: $${total.toFixed(2)} MXN`);
+            lines.push('\n¡Gracias por tu compra! 📐');
+            return lines.join('\n');
+        }
+
+        // ---------- ENVIAR A WHATSAPP ----------
+        function sendToWhatsApp() {
+            const message = buildWhatsAppMessage();
+            // Si no hay items, mostramos alerta pero igual enviamos el mensaje informativo
+            const encoded = encodeURIComponent(message);
+            const url = `https://wa.me/?text=${encoded}`;
+            window.open(url, '_blank');
+        }
+
+        // ---------- INICIALIZAR ----------
+        function init() {
+            renderCards();
+            // actualizar subtotales y total con valores iniciales (cero)
+            books.forEach(book => {
+                updateSubtotal(book.id);
+            });
+            updateTotal();
+
+            // Evento botón WhatsApp
+            whatsappBtn.addEventListener('click', sendToWhatsApp);
+        }
+
+        init();
+    })();
+</script>
+</body>
+</html>
